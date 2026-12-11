@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập &amp; Đăng ký — ViệcLàmAnSinh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/assets/css/app.css" rel="stylesheet">
+</head>
+<body>
+<nav class="app-navbar py-2">
+    <div class="container d-flex align-items-center justify-content-between">
+        <a href="/index.html" class="brand-mark">
+            <span class="brand-icon"><i class="bi bi-briefcase-fill"></i></span>
+            <span>ViệcLàmAnSinh</span>
+        </a>
+        <a href="/index.html" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i> Về trang tìm việc
+        </a>
+    </div>
+</nav>
+
+<main class="container my-4" style="max-width: 760px;">
+    <div class="app-card p-3 p-md-4">
+        <ul class="nav nav-pills nav-fill gap-2 mb-4" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active fw-bold py-2" data-bs-toggle="pill" data-bs-target="#tabLogin" type="button">
+                    <i class="bi bi-box-arrow-in-right me-1"></i>Đăng nhập
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link fw-bold py-2" data-bs-toggle="pill" data-bs-target="#tabRegSeeker" type="button">
+                    <i class="bi bi-person-plus me-1"></i>Đăng ký Người tìm việc
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link fw-bold py-2" data-bs-toggle="pill" data-bs-target="#tabRegEmployer" type="button">
+                    <i class="bi bi-building-add me-1"></i>Đăng ký Doanh nghiệp
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- LOGIN -->
+            <div class="tab-pane fade show active" id="tabLogin">
+                <form id="loginForm" class="d-grid gap-3">
+                    <div>
+                        <label class="form-label fw-semibold">Email hoặc Số điện thoại</label>
+                        <input type="text" id="loginIdentifier" class="form-control" required placeholder="VD: nguyenvanan@gmail.com hoặc 0981111001">
+                    </div>
+                    <div>
+                        <label class="form-label fw-semibold">Mật khẩu</label>
+                        <input type="password" id="loginPassword" class="form-control" required placeholder="Nhập mật khẩu">
+                    </div>
+                    <button type="submit" class="btn btn-brand py-2 fs-6">
+                        <i class="bi bi-box-arrow-in-right"></i> Đăng nhập hệ thống
+                    </button>
+                </form>
+
+                <!-- Quick Demo Accounts -->
+                <div class="mt-4 pt-3 border-top">
+                    <div class="small fw-bold text-muted mb-2"><i class="bi bi-lightning-charge text-warning me-1"></i>Đăng nhập nhanh bằng tài khoản Demo (1 chạm):</div>
+                    <div class="row g-2">
+                        <div class="col-6 col-md-4">
+                            <button type="button" class="btn btn-outline-primary btn-sm w-100" data-demo-email="nguyenvanan@gmail.com" data-demo-pass="123456">
+                                <i class="bi bi-person"></i> Người thất nghiệp
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <button type="button" class="btn btn-outline-success btn-sm w-100" data-demo-email="hr@logivina.vn" data-demo-pass="123456">
+                                <i class="bi bi-building"></i> Doanh nghiệp
+                            </button>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <button type="button" class="btn btn-outline-dark btn-sm w-100" data-demo-email="admin@vieclamansinh.vn" data-demo-pass="Admin@123">
+                                <i class="bi bi-shield-lock"></i> Cán bộ Admin
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REGISTER SEEKER -->
+            <div class="tab-pane fade" id="tabRegSeeker">
+                <div class="alert alert-info small mb-3">
+                    <i class="bi bi-shield-check me-1"></i>
+                    Nhập số <strong>CCCD 12 chữ số</strong> để hệ thống tự trích xuất năm sinh/giới tính và mở khóa xác thực <strong>VNeID (mô phỏng)</strong> ngay sau khi đăng ký.
+                </div>
+                <form id="regSeekerForm" class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Họ và tên *</label>
+                        <input type="text" id="rsFullName" class="form-control" required placeholder="VD: Nguyễn Văn Hùng">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Số CCCD (12 số - dùng xác thực VNeID)</label>
+                        <input type="text" id="rsCccd" class="form-control" maxlength="12" pattern="^$|^[0-9]{12}$" placeholder="VD: 001096012345">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Số điện thoại *</label>
+                        <input type="tel" id="rsPhone" class="form-control" required placeholder="09xxxxxxxx">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Email *</label>
+                        <input type="email" id="rsEmail" class="form-control" required placeholder="email@gmail.com">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Tỉnh / Thành phố</label>
+                        <select id="rsProvince" class="form-select"></select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Quận / Huyện</label>
+                        <select id="rsDistrict" class="form-select"></select>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Mật khẩu * (tối thiểu 6 ký tự)</label>
+                        <input type="password" id="rsPassword" class="form-control" required minlength="6">
+                    </div>
+                    <div class="col-12 d-grid">
+                        <button type="submit" class="btn btn-cta py-2">
+                            <i class="bi bi-person-check-fill"></i> Tạo tài khoản Người tìm việc
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- REGISTER EMPLOYER -->
+            <div class="tab-pane fade" id="tabRegEmployer">
+                <div class="alert alert-warning small mb-3">
+                    <i class="bi bi-file-earmark-check me-1"></i>
+                    Doanh nghiệp cần cung cấp <strong>Mã số thuế (MST)</strong> và tải lên <strong>Giấy phép kinh doanh</strong> để Cán bộ quản lý xác thực chống lừa đảo trước khi đăng tin tuyển dụng.
+                </div>
+                <form id="regEmployerForm" class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label fw-semibold">Tên doanh nghiệp *</label>
+                        <input type="text" id="reCompanyName" class="form-control" required placeholder="Công ty TNHH ...">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Mã số thuế (MST) *</label>
+                        <input type="text" id="reTaxCode" class="form-control" required placeholder="10 số (VD: 0108123456)">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Người liên hệ tuyển dụng *</label>
+                        <input type="text" id="reFullName" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Lĩnh vực hoạt động</label>
+                        <select id="reIndustry" class="form-select"></select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Email đăng nhập *</label>
+                        <input type="email" id="reEmail" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Số điện thoại liên hệ *</label>
+                        <input type="tel" id="rePhone" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Tỉnh / Thành phố</label>
+                        <select id="reProvince" class="form-select"></select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Quận / Huyện</label>
+                        <select id="reDistrict" class="form-select"></select>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Địa chỉ trụ sở / nhà xưởng</label>
+                        <input type="text" id="reAddress" class="form-control" placeholder="Số nhà, đường, KCN...">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Tải lên Giấy phép kinh doanh (Ảnh/PDF)</label>
+                        <input type="file" id="reLicenseFile" class="form-control" accept=".png,.jpg,.jpeg,.pdf,.webp">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Mật khẩu * (tối thiểu 6 ký tự)</label>
+                        <input type="password" id="rePassword" class="form-control" required minlength="6">
+                    </div>
+                    <div class="col-12 d-grid">
+                        <button type="submit" class="btn btn-success py-2">
+                            <i class="bi bi-building-check"></i> Đăng ký Doanh nghiệp &amp; Gửi chờ duyệt
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="/assets/js/auth-page.js"></script>
+</body>
+</html>

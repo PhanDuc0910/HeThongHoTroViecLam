@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cổng Người thất nghiệp — ViệcLàmAnSinh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/assets/css/app.css" rel="stylesheet">
+</head>
+<body class="has-bottom-nav">
+<nav class="app-navbar py-2">
+    <div class="container d-flex align-items-center justify-content-between gap-2">
+        <a href="/index.html" class="brand-mark">
+            <span class="brand-icon"><i class="bi bi-briefcase-fill"></i></span>
+            <span>ViệcLàmAnSinh</span>
+        </a>
+        <div class="d-flex align-items-center gap-2">
+            <!-- Notification Bell -->
+            <div class="dropdown">
+                <button id="notifBellBtn" class="btn btn-light btn-sm position-relative border" data-bs-toggle="dropdown">
+                    <i class="bi bi-bell-fill text-primary"></i>
+                    <span id="notifBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end notif-dropdown p-0 shadow">
+                    <div class="d-flex justify-content-between align-items-center p-2 px-3 border-bottom bg-light">
+                        <strong class="small">Thông báo của bạn</strong>
+                        <a href="#" id="notifMarkAll" class="small text-decoration-none">Đọc tất cả</a>
+                    </div>
+                    <div id="notifList"></div>
+                </div>
+            </div>
+            <span class="d-none d-sm-inline small fw-bold text-primary" id="headerUserName">Người tìm việc</span>
+            <button id="btnLogout" class="btn btn-outline-danger btn-sm">
+                <i class="bi bi-box-arrow-right"></i> <span class="d-none d-sm-inline">Đăng xuất</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<main class="container my-3 my-md-4">
+    <!-- Status Banner -->
+    <div id="seekerStatusBanner" class="mb-3"></div>
+
+    <div class="portal-layout">
+        <!-- Desktop Sidebar -->
+        <aside class="portal-sidebar app-card p-3">
+            <div class="mb-3 pb-2 border-bottom">
+                <div class="fw-bold" id="sidebarName">...</div>
+                <div class="small text-muted" id="sidebarSub">Người lao động</div>
+            </div>
+            <button class="btn portal-nav-btn active" data-tab="jobs"><i class="bi bi-stars"></i> Việc làm gợi ý (%)</button>
+            <button class="btn portal-nav-btn" data-tab="applications"><i class="bi bi-clipboard-check"></i> Đơn đã ứng tuyển</button>
+            <button class="btn portal-nav-btn" data-tab="profile"><i class="bi bi-person-vcard"></i> Hồ sơ &amp; Minh chứng</button>
+            <button class="btn portal-nav-btn" data-tab="cv"><i class="bi bi-file-earmark-pdf"></i> Tạo CV tự động (PDF)</button>
+            <button class="btn portal-nav-btn" data-tab="courses"><i class="bi bi-mortarboard"></i> Học nghề gợi ý</button>
+            <button class="btn portal-nav-btn" data-tab="messages"><i class="bi bi-chat-dots"></i> Nhắn tin NTD</button>
+        </aside>
+
+        <!-- Main Content Panels -->
+        <div class="portal-content">
+            <!-- TAB 1: RECOMMENDED JOBS -->
+            <section id="panel-jobs" class="tab-panel">
+                <div class="app-card p-3 mb-3">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-0"><i class="bi bi-stars text-warning me-1"></i>Việc làm gợi ý phù hợp với bạn</h5>
+                            <div class="small text-muted">Chấm điểm tự động theo Kỹ năng (45%) • Khoảng cách gần nhà (30%) • Mức lương kỳ vọng (25%)</div>
+                        </div>
+                    </div>
+                    <div class="row g-2 align-items-center">
+                        <div class="col-6 col-md-4">
+                            <select id="recRadiusFilter" class="form-select">
+                                <option value="">Mọi khoảng cách</option>
+                                <option value="5">Gần nhà ≤ 5 km</option>
+                                <option value="10">Gần nhà ≤ 10 km</option>
+                                <option value="15">Gần nhà ≤ 15 km</option>
+                                <option value="30">Gần nhà ≤ 30 km</option>
+                            </select>
+                        </div>
+                        <div class="col-6 col-md-5">
+                            <div class="form-check form-switch mb-0">
+                                <input class="form-check-input" type="checkbox" id="recNoExpFilter">
+                                <label class="form-check-label fw-semibold" for="recNoExpFilter">Không cần kinh nghiệm</label>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-3 d-grid">
+                            <button id="btnReloadRecJobs" class="btn btn-brand btn-sm"><i class="bi bi-funnel"></i> Lọc việc làm</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="recommendedJobsList" class="d-grid gap-3"></div>
+            </section>
+
+            <!-- TAB 2: MY APPLICATIONS -->
+            <section id="panel-applications" class="tab-panel d-none">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-clipboard-check text-primary me-1"></i>Theo dõi đơn đã ứng tuyển</h5>
+                    <button id="btnReloadApps" class="btn btn-outline-primary btn-sm"><i class="bi bi-arrow-clockwise"></i> Làm mới</button>
+                </div>
+                <div id="myApplicationsList" class="d-grid gap-3"></div>
+            </section>
+
+            <!-- TAB 3: PROFILE + VNEID + UNEMPLOYMENT PROOF -->
+            <section id="panel-profile" class="tab-panel d-none">
+                <!-- VNeID Verification Card -->
+                <div class="app-card p-3 p-md-4 mb-3 border-primary border-opacity-50">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                        <h5 class="fw-bold mb-0 text-primary"><i class="bi bi-shield-lock-fill me-1"></i>Xác thực định danh CCCD / VNeID (Mô phỏng)</h5>
+                        <span id="vneidStatusBadge"></span>
+                    </div>
+                    <p class="small text-muted mb-3">Nhập số CCCD 12 chữ số để nhận mã OTP VNeID mô phỏng và xác thực danh tính lao động.</p>
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-4">
+                            <label class="form-label small fw-semibold">Số CCCD (12 chữ số)</label>
+                            <input type="text" id="vneidCccdInput" class="form-control" maxlength="12" placeholder="VD: 001095012345">
+                        </div>
+                        <div class="col-md-3 d-grid">
+                            <button type="button" id="btnRequestVneidOtp" class="btn btn-outline-primary">
+                                <i class="bi bi-send"></i> Lấy mã OTP VNeID
+                            </button>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small fw-semibold">Mã OTP VNeID (6 số)</label>
+                            <input type="text" id="vneidOtpInput" class="form-control" maxlength="6" placeholder="Nhập 6 số OTP">
+                        </div>
+                        <div class="col-md-2 d-grid">
+                            <button type="button" id="btnVerifyVneidOtp" class="btn btn-success">Xác thực</button>
+                        </div>
+                    </div>
+                    <div id="vneidDemoBox" class="alert alert-info small mt-3 mb-0 d-none"></div>
+                </div>
+
+                <!-- Unemployment Proof Upload Card -->
+                <div class="app-card p-3 p-md-4 mb-3">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-file-earmark-medical text-success me-1"></i>Minh chứng tình trạng thất nghiệp</h5>
+                        <span id="proofStatusBadge"></span>
+                    </div>
+                    <p class="small text-muted mb-2">Tải ảnh/PDF Quyết định nghỉ việc, Sổ BHXH hoặc Giấy xác nhận hưởng Bảo hiểm thất nghiệp để Cán bộ quản lý xác minh.</p>
+                    <div id="proofNoteBox" class="alert alert-danger small d-none"></div>
+                    <div class="row g-2 align-items-center">
+                        <div class="col-md-6">
+                            <input type="file" id="proofFileInput" class="form-control" accept=".png,.jpg,.jpeg,.pdf,.webp">
+                        </div>
+                        <div class="col-6 col-md-3 d-grid">
+                            <button type="button" id="btnUploadProof" class="btn btn-brand">
+                                <i class="bi bi-cloud-upload"></i> Tải minh chứng
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-3 d-grid">
+                            <button type="button" id="btnViewProof" class="btn btn-outline-secondary d-none">
+                                <i class="bi bi-eye"></i> Xem tệp đã tải
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Profile Form -->
+                <form id="seekerProfileForm" class="app-card p-3 p-md-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-person-lines-fill text-primary me-1"></i>Thông tin hồ sơ &amp; Mong muốn tìm việc</h5>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Họ và tên</label>
+                            <input type="text" id="pfFullName" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Số điện thoại</label>
+                            <input type="tel" id="pfPhone" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Ngày sinh</label>
+                            <input type="date" id="pfDob" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Giới tính</label>
+                            <select id="pfGender" class="form-select">
+                                <option value="MALE">Nam</option>
+                                <option value="FEMALE">Nữ</option>
+                                <option value="OTHER">Khác</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Trình độ học vấn</label>
+                            <select id="pfEducation" class="form-select">
+                                <option value="NONE">Không yêu cầu / Chưa qua đào tạo</option>
+                                <option value="PRIMARY">Tiểu học</option>
+                                <option value="SECONDARY">THCS (Cấp 2)</option>
+                                <option value="HIGH_SCHOOL">THPT (Cấp 3)</option>
+                                <option value="VOCATIONAL">Trung cấp / Sơ cấp nghề</option>
+                                <option value="COLLEGE">Cao đẳng</option>
+                                <option value="UNIVERSITY">Đại học trở lên</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Tỉnh / Thành phố</label>
+                            <select id="pfProvince" class="form-select"></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Quận / Huyện</label>
+                            <select id="pfDistrict" class="form-select"></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Phường / Xã</label>
+                            <input type="text" id="pfWard" class="form-control">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Địa chỉ chi tiết</label>
+                            <input type="text" id="pfAddress" class="form-control" placeholder="Số nhà, ngõ, đường...">
+                        </div>
+                        <div class="col-md-4 d-grid align-items-end">
+                            <button type="button" id="btnProfileGps" class="btn btn-outline-primary">
+                                <i class="bi bi-geo-alt"></i> Cập nhật tọa độ GPS
+                            </button>
+                        </div>
+                        <input type="hidden" id="pfLat">
+                        <input type="hidden" id="pfLng">
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Vị trí công việc mong muốn</label>
+                            <input type="text" id="pfDesiredTitle" class="form-control" placeholder="VD: Nhân viên kho, Công nhân may...">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Ngành nghề mong muốn</label>
+                            <select id="pfDesiredIndustry" class="form-select"></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Lương kỳ vọng tối thiểu (VNĐ)</label>
+                            <input type="number" id="pfSalaryMin" class="form-control" step="500000" placeholder="VD: 8000000">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Kinh nghiệm (số tháng)</label>
+                            <input type="number" id="pfExpMonths" class="form-control" min="0" value="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Bán kính tìm việc gần nhà (km)</label>
+                            <input type="number" id="pfRadiusKm" class="form-control" min="3" max="100" value="15">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Ngày nghỉ việc gần nhất</label>
+                            <input type="date" id="pfUnempDate" class="form-control">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Lý do thất nghiệp</label>
+                            <input type="text" id="pfUnempReason" class="form-control" placeholder="VD: Doanh nghiệp cắt giảm nhân sự, hết hợp đồng...">
+                        </div>
+
+                        <div class="col-12 d-flex flex-wrap gap-4">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="pfBhtn">
+                                <label class="form-check-label fw-semibold" for="pfBhtn">Đang hưởng / đủ điều kiện Bảo hiểm thất nghiệp (BHTN)</label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="pfSeeking" checked>
+                                <label class="form-check-label fw-semibold" for="pfSeeking">Đang bật tìm việc (cho phép doanh nghiệp tìm thấy hồ sơ)</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Giới thiệu ngắn gọn về bản thân</label>
+                            <textarea id="pfBio" class="form-control" rows="3" placeholder="Sức khỏe, thái độ làm việc, có thể tăng ca hay đi làm ngay..."></textarea>
+                        </div>
+
+                        <!-- Skills Chips -->
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Chọn các kỹ năng nghề bạn đang có (Chạm để chọn / bỏ chọn)</label>
+                            <div id="skillSelectorBox" class="d-flex flex-wrap gap-2 p-3 bg-light rounded-3 border"></div>
+                        </div>
+
+                        <!-- Work History Builder -->
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label fw-bold mb-0">Quá trình làm việc trước đây (hiển thị trong CV PDF)</label>
+                                <button type="button" id="btnAddWorkRow" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-plus-lg"></i> Thêm công việc
+                                </button>
+                            </div>
+                            <div id="workHistoryRows" class="d-grid gap-2"></div>
+                        </div>
+
+                        <div class="col-12 d-grid d-md-flex justify-content-md-end pt-2">
+                            <button type="submit" class="btn btn-cta px-4">
+                                <i class="bi bi-save-fill"></i> Lưu hồ sơ &amp; Cập nhật gợi ý việc làm
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- TAB 4: AUTO CV PDF -->
+            <section id="panel-cv" class="tab-panel d-none">
+                <div class="app-card p-3 mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <h5 class="fw-bold mb-0"><i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i>Tạo CV tự động chuẩn lao động Việt Nam</h5>
+                        <div class="small text-muted">CV được tổng hợp tự động từ hồ sơ của bạn — bấm 1 nút để tải bản PDF có dấu tiếng Việt sắc nét.</div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-outline-primary btn-sm" id="btnEditProfileFromCv">
+                            <i class="bi bi-pencil"></i> Sửa thông tin hồ sơ
+                        </button>
+                        <button type="button" class="btn btn-danger" id="btnDownloadCvPdf">
+                            <i class="bi bi-download"></i> Tải CV (PDF)
+                        </button>
+                    </div>
+                </div>
+                <div id="cvPreviewContainer"></div>
+            </section>
+
+            <!-- TAB 5: RECOMMENDED VOCATIONAL COURSES -->
+            <section id="panel-courses" class="tab-panel d-none">
+                <div class="app-card p-3 mb-3">
+                    <h5 class="fw-bold mb-1"><i class="bi bi-mortarboard-fill text-primary me-1"></i>Khóa học nghề gợi ý theo kỹ năng còn thiếu</h5>
+                    <div class="small text-muted">Hệ thống phân tích các việc làm gần nhà &amp; đúng ngành nghề của bạn để gợi ý khóa học bù đúng kỹ năng còn thiếu (ưu tiên miễn phí qua BHTN).</div>
+                </div>
+                <div id="recommendedCoursesList" class="row g-3"></div>
+            </section>
+
+            <!-- TAB 6: MESSAGES -->
+            <section id="panel-messages" class="tab-panel d-none">
+                <h5 class="fw-bold mb-3"><i class="bi bi-chat-dots-fill text-primary me-1"></i>Tin nhắn với Nhà tuyển dụng</h5>
+                <div class="chat-shell">
+                    <div class="chat-list" id="chatConversationList"></div>
+                    <div class="chat-window">
+                        <div class="p-3 border-bottom fw-bold bg-white" id="chatHeader">Chọn một cuộc hội thoại để nhắn tin</div>
+                        <div class="chat-messages" id="chatMessagesBox">
+                            <div class="text-center text-muted small my-auto">Chọn nhà tuyển dụng bên trái hoặc bấm nút "Nhắn tin" tại đơn đã ứng tuyển.</div>
+                        </div>
+                        <form id="chatSendForm" class="p-2 border-top bg-white d-flex gap-2">
+                            <input type="text" id="chatMessageInput" class="form-control" placeholder="Nhập tin nhắn gửi nhà tuyển dụng..." disabled>
+                            <button type="submit" id="chatSendBtn" class="btn btn-brand" disabled><i class="bi bi-send-fill"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-bottom-nav">
+    <button class="active" data-tab="jobs"><i class="bi bi-stars"></i><span>Việc gợi ý</span></button>
+    <button data-tab="applications"><i class="bi bi-clipboard-check"></i><span>Đơn nộp</span></button>
+    <button data-tab="profile"><i class="bi bi-person-vcard"></i><span>Hồ sơ</span></button>
+    <button data-tab="cv"><i class="bi bi-file-earmark-pdf"></i><span>CV PDF</span></button>
+    <button data-tab="courses"><i class="bi bi-mortarboard"></i><span>Học nghề</span></button>
+    <button data-tab="messages"><i class="bi bi-chat-dots"></i><span>Nhắn tin</span></button>
+</nav>
+
+<!-- Job Detail Modal -->
+<div class="modal fade" id="seekerJobModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="seekerJobModalTitle">Chi tiết công việc</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="seekerJobModalBody"></div>
+            <div class="modal-footer" id="seekerJobModalFooter"></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="/assets/js/seeker.js"></script>
+</body>
+</html>

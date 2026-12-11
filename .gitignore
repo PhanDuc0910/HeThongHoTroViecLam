@@ -1,0 +1,10 @@
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.log
+uploads/*
+!uploads/.gitkeep
+!uploads/sample-*.png
+!uploads/sample-*.svg

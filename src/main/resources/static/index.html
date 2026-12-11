@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViệcLàmAnSinh — Cổng Hỗ trợ Việc làm cho Người thất nghiệp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/assets/css/app.css" rel="stylesheet">
+</head>
+<body>
+<nav class="app-navbar py-2">
+    <div class="container d-flex align-items-center justify-content-between gap-2">
+        <a href="/index.html" class="brand-mark">
+            <span class="brand-icon"><i class="bi bi-briefcase-fill"></i></span>
+            <span>ViệcLàmAnSinh</span>
+        </a>
+        <div class="d-flex align-items-center gap-2" id="navAuthArea">
+            <a href="/auth.html" class="btn btn-outline-primary btn-sm">Đăng nhập</a>
+            <a href="/auth.html#register" class="btn btn-brand btn-sm">Đăng ký miễn phí</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-banner">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <span class="badge bg-white text-primary fw-bold px-3 py-2 rounded-pill mb-3">
+                    <i class="bi bi-shield-check me-1"></i>Việc làm đã kiểm duyệt — An toàn, không thu phí
+                </span>
+                <h1 class="fw-800 mb-2" style="font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 800;">
+                    Tìm việc làm gần nhà, phù hợp sức khỏe &amp; tay nghề
+                </h1>
+                <p class="mb-4 text-white-50 fs-6">
+                    Hỗ trợ người thất nghiệp tạo CV tự động, gợi ý việc làm theo % phù hợp, kết nối học nghề miễn phí qua Bảo hiểm thất nghiệp.
+                </p>
+
+                <!-- Search Bar -->
+                <div class="bg-white p-3 rounded-4 shadow text-dark">
+                    <div class="row g-2">
+                        <div class="col-12 col-md-5">
+                            <input type="text" id="filterKeyword" class="form-control" placeholder="Tìm công việc (VD: kho vận, bán hàng, may...)">
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <select id="filterProvince" class="form-select"></select>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <select id="filterRadius" class="form-select">
+                                <option value="">Mọi khoảng cách</option>
+                                <option value="5">Gần ≤ 5 km</option>
+                                <option value="10">Gần ≤ 10 km</option>
+                                <option value="15">Gần ≤ 15 km</option>
+                                <option value="30">Gần ≤ 30 km</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-2 d-grid">
+                            <button id="btnSearchJobs" class="btn btn-cta">
+                                <i class="bi bi-search"></i> Tìm việc
+                            </button>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-3 mt-3 pt-2 border-top">
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" id="filterNoExp">
+                            <label class="form-check-label fw-semibold" for="filterNoExp">
+                                <i class="bi bi-stars text-warning"></i> Chỉ hiện việc không cần kinh nghiệm
+                            </label>
+                        </div>
+                        <select id="filterIndustry" class="form-select form-select-sm w-auto" style="min-height:36px">
+                            <option value="">Tất cả ngành nghề</option>
+                        </select>
+                        <button type="button" id="btnUseGps" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-geo-alt-fill"></i> Lấy vị trí gần tôi
+                        </button>
+                        <span id="gpsStatus" class="small text-muted"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 d-none d-lg-block">
+                <div class="bg-white bg-opacity-10 p-4 rounded-4 border border-white border-opacity-25">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-lightning-charge-fill text-warning me-1"></i>Dành cho 3 đối tượng</h5>
+                    <ul class="list-unstyled mb-0 small d-grid gap-2">
+                        <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>Người thất nghiệp:</strong> Xác thực VNeID, CV PDF 1 chạm, gợi ý việc làm &amp; học nghề BHTN.</li>
+                        <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>Doanh nghiệp:</strong> Xác thực GPKD, lọc ứng viên tự động, đặt lịch phỏng vấn.</li>
+                        <li><i class="bi bi-check-circle-fill text-warning me-2"></i><strong>Cán bộ quản lý:</strong> Duyệt tin chống lừa đảo, biểu đồ thống kê, xuất Excel/PDF.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="container my-4">
+    <!-- Quick Role Bar -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="app-card p-3 d-flex align-items-center gap-3">
+                <div class="rounded-3 bg-primary-subtle text-primary p-3 fs-4"><i class="bi bi-person-badge"></i></div>
+                <div>
+                    <div class="fw-bold">Người lao động tìm việc</div>
+                    <a href="/auth.html?demo=seeker" class="small text-decoration-none fw-semibold">Vào cổng Người thất nghiệp →</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="app-card p-3 d-flex align-items-center gap-3">
+                <div class="rounded-3 bg-success-subtle text-success p-3 fs-4"><i class="bi bi-building-check"></i></div>
+                <div>
+                    <div class="fw-bold">Doanh nghiệp tuyển dụng</div>
+                    <a href="/auth.html?demo=employer" class="small text-decoration-none fw-semibold text-success">Vào cổng Doanh nghiệp →</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="app-card p-3 d-flex align-items-center gap-3">
+                <div class="rounded-3 bg-warning-subtle text-warning-emphasis p-3 fs-4"><i class="bi bi-bar-chart-line"></i></div>
+                <div>
+                    <div class="fw-bold">Cán bộ quản lý nhà nước</div>
+                    <a href="/auth.html?demo=admin" class="small text-decoration-none fw-semibold text-warning-emphasis">Vào cổng Kiểm duyệt &amp; Thống kê →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Listing -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h4 class="fw-bold mb-0">Việc làm đang tuyển (Đã kiểm duyệt)</h4>
+            <div class="small text-muted" id="jobsCountLabel">Đang tải danh sách việc làm...</div>
+        </div>
+        <a href="/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-code-slash"></i> API Docs (Swagger)
+        </a>
+    </div>
+
+    <div class="row g-3" id="jobsGrid"></div>
+
+    <!-- Vocational Courses Banner -->
+    <section class="mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h4 class="fw-bold mb-0"><i class="bi bi-mortarboard-fill text-primary me-2"></i>Khóa học nghề hỗ trợ miễn phí qua BHTN</h4>
+                <div class="small text-muted">Đăng nhập tài khoản Người tìm việc để hệ thống tự gợi ý khóa học theo kỹ năng bạn còn thiếu.</div>
+            </div>
+        </div>
+        <div class="row g-3" id="coursesGrid"></div>
+    </section>
+</main>
+
+<!-- Job Detail Modal -->
+<div class="modal fade" id="jobDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="jobDetailTitle">Chi tiết công việc</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="jobDetailBody"></div>
+            <div class="modal-footer justify-content-between">
+                <span class="small text-muted" id="jobDetailFooterHint"></span>
+                <div class="d-flex gap-2" id="jobDetailActions"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="bg-white border-top py-4 mt-5">
+    <div class="container text-center small text-muted">
+        <strong>ViệcLàmAnSinh</strong> — Hệ thống Hỗ trợ Tìm kiếm và Quản lý Việc làm cho Người thất nghiệp • Spring Boot + MySQL + Job Matching
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="/assets/js/home.js"></script>
+</body>
+</html>
